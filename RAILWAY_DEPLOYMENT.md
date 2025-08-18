@@ -16,34 +16,39 @@ This guide will help you deploy your Valhalla Vikings web application to Railway
 3. Select **"Deploy from GitHub repo"**
 4. Connect your GitHub account and select this repository
 
-### 2. **Add Services**
+### 2. **Deploy Each Service Separately**
 
-Railway will detect your services automatically thanks to the `railway.json` files. You'll need to deploy these services:
+You need to deploy each service as a separate Railway project. Here's the order:
 
-#### **Database (PostgreSQL)**
-1. Click **"+ New"** → **"Database"** → **"PostgreSQL"**
-2. Railway will automatically create the database
-3. Note the connection details from the **"Connect"** tab
+#### **Step 1: Deploy Database**
+1. Create new project → **"Database"** → **"PostgreSQL"** 
+2. Note the `DATABASE_URL` from the **"Connect"** tab
 
-#### **Backend Service**
-1. Railway should auto-detect the `backend/` directory
-2. Set environment variables in the **"Variables"** tab:
+#### **Step 2: Deploy Backend Service** 
+1. Create new project → **"Deploy from GitHub repo"**
+2. Select your repo → Set **Root Directory** to `backend/`
+3. Railway will detect the `backend/Dockerfile` and `backend/railway.json`
+4. Set environment variables in **"Variables"** tab:
    ```
    DATABASE_URL=<from PostgreSQL service>
    RAILWAY_ENVIRONMENT=production
    PORT=8000
    ```
 
-#### **Frontend Service**
-1. Railway should auto-detect the `frontend/` directory  
-2. Set environment variables:
+#### **Step 3: Deploy Frontend Service**
+1. Create new project → **"Deploy from GitHub repo"** 
+2. Select your repo → Set **Root Directory** to `frontend/`
+3. Railway will detect the `frontend/Dockerfile` and `frontend/railway.json`
+4. Set environment variables:
    ```
-   REACT_APP_API_URL=<backend service URL>
+   REACT_APP_API_URL=<backend service URL from Step 2>
    ```
 
-#### **Scraper Service** (Optional)
-1. Railway should auto-detect the `scraper/` directory
-2. Set environment variables:
+#### **Step 4: Deploy Scraper Service** (Optional)
+1. Create new project → **"Deploy from GitHub repo"**
+2. Select your repo → Set **Root Directory** to `scraper/`  
+3. Railway will detect the `scraper/Dockerfile` and `scraper/railway.json`
+4. Set environment variables:
    ```
    DATABASE_URL=<from PostgreSQL service>
    SCRAPER_ENABLED=true
