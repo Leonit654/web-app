@@ -1,28 +1,16 @@
+# Railway Backend Service Configuration
+# This configures the backend service deployment
+
 [build]
-builder = "DOCKERFILE"
+builder = "DOCKERFILE" 
 dockerfilePath = "Dockerfile"
 
 [deploy]
 numReplicas = 1
 sleepApplication = false
-restartPolicyType = "ON_FAILURE"
-healthcheckPath = "/"
+restartPolicyType = "ON_FAILURE"  
+healthcheckPath = "/health"
 healthcheckTimeout = 100
-cronSchedule = ""
-
-# Environment-specific settings
-[environments.production]
-
-  [environments.production.services.database]
-  source = "postgresql"
-  
-  [environments.production.services.backend]
-  source = "repo"
-  rootDirectory = "/backend"
-  
-    [environments.production.services.backend.build]
-    builder = "DOCKERFILE"
-    dockerfilePath = "Dockerfile"
     
     [environments.production.services.backend.deploy]
     numReplicas = 1
