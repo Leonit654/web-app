@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: valhalla_db
+      POSTGRES_USER: valhalla_user
+      POSTGRES_PASSWORD: valhalla_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - valhalla-network
+
+  # Backend API
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://valhalla_user:valhalla_pass@db:5432/valhalla_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    networks:
+      - valhalla-network
+    volumes:
+      - ./backend:/app
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - valhalla-network
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  # Web Scraper Service
+  scraper:
+    build: ./scraper
+    environment:
+      DATABASE_URL: postgresql://valhalla_user:valhalla_pass@db:5432/valhalla_db
+    depends_on:
+      - db
+    networks:
+      - valhalla-network
+    volumes:
+      - ./scraper:/app
+
+volumes:
+  postgres_data:
+
+networks:
+  valhalla-network:
+    driver: bridge

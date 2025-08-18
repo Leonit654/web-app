@@ -1,0 +1,595 @@
+2025-08-16 10:56:52,942 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-16 10:56:52,950 - database.db_manager - INFO - Database connection pool initialized
+2025-08-16 10:56:53,526 - selenium.webdriver.common.selenium_manager - WARNING - The chromedriver version (114.0.5735.90) detected in PATH at /usr/local/bin/chromedriver might not be compatible with the detected chrome version (139.0.7258.127); currently, chromedriver 139.0.7258.68 is recommended for chrome 139.*, so it is advised to delete the driver in PATH and retry
+2025-08-16 10:56:54,366 - scrapers.vikings_tv_scraper - ERROR - Failed to initialize Chrome driver: Message: session not created: This version of ChromeDriver only supports Chrome version 114
+Current browser version is 139.0.7258.127 with binary path /usr/bin/google-chrome
+Stacktrace:
+#0 0x55e533df24e3 <unknown>
+#1 0x55e533b21c76 <unknown>
+#2 0x55e533b4f04a <unknown>
+#3 0x55e533b4a4a1 <unknown>
+#4 0x55e533b47029 <unknown>
+#5 0x55e533b85ccc <unknown>
+#6 0x55e533b8547f <unknown>
+#7 0x55e533b7cde3 <unknown>
+#8 0x55e533b522dd <unknown>
+#9 0x55e533b5334e <unknown>
+#10 0x55e533db23e4 <unknown>
+#11 0x55e533db63d7 <unknown>
+#12 0x55e533dc0b20 <unknown>
+#13 0x55e533db7023 <unknown>
+#14 0x55e533d851aa <unknown>
+#15 0x55e533ddb6b8 <unknown>
+#16 0x55e533ddb847 <unknown>
+#17 0x55e533deb243 <unknown>
+#18 0x7fd8dd36ab7b <unknown>
+
+2025-08-18 19:44:28,638 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 19:44:28,692 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 19:44:30,444 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 19:44:31,502 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 19:44:32,538 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 19:44:32,539 - __main__ - INFO - Starting scraping process...
+2025-08-18 19:44:32,539 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 19:44:32,540 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from: https://vikings.fandom.com/wiki/Characters
+2025-08-18 19:44:44,627 - scrapers.vikings_tv_scraper - ERROR - Error scraping Vikings characters: Message: 
+Stacktrace:
+#0 0x55840ee1b01a <unknown>
+#1 0x55840e8baa70 <unknown>
+#2 0x55840e90c907 <unknown>
+#3 0x55840e90cb01 <unknown>
+#4 0x55840e95ad54 <unknown>
+#5 0x55840e93240d <unknown>
+#6 0x55840e95814f <unknown>
+#7 0x55840e9321b3 <unknown>
+#8 0x55840e8fe59b <unknown>
+#9 0x55840e8ff971 <unknown>
+#10 0x55840ede01eb <unknown>
+#11 0x55840ede3f39 <unknown>
+#12 0x55840edc72c9 <unknown>
+#13 0x55840ede4ae8 <unknown>
+#14 0x55840edabbaf <unknown>
+#15 0x55840ee080a8 <unknown>
+#16 0x55840ee08286 <unknown>
+#17 0x55840ee19ff6 <unknown>
+#18 0x7f2528226b7b <unknown>
+
+2025-08-18 19:44:44,628 - __main__ - INFO - Scraping Norsemen TV series...
+2025-08-18 19:44:44,629 - scrapers.norsemen_scraper - INFO - Scraping Norsemen from Wikipedia: https://en.wikipedia.org/wiki/Norsemen_(TV_series)
+2025-08-18 19:44:47,016 - scrapers.norsemen_scraper - INFO - Found 5 characters from Wikipedia
+2025-08-18 19:44:47,017 - scrapers.norsemen_scraper - INFO - Scraping Norsemen from IMDB: https://www.imdb.com/title/tt5905354/
+2025-08-18 19:45:01,802 - scrapers.norsemen_scraper - ERROR - Error scraping Norsemen from IMDB: Message: 
+Stacktrace:
+#0 0x5619b338901a <unknown>
+#1 0x5619b2e28a70 <unknown>
+#2 0x5619b2e7a907 <unknown>
+#3 0x5619b2e7ab01 <unknown>
+#4 0x5619b2ec8d54 <unknown>
+#5 0x5619b2ea040d <unknown>
+#6 0x5619b2ec614f <unknown>
+#7 0x5619b2ea01b3 <unknown>
+#8 0x5619b2e6c59b <unknown>
+#9 0x5619b2e6d971 <unknown>
+#10 0x5619b334e1eb <unknown>
+#11 0x5619b3351f39 <unknown>
+#12 0x5619b33352c9 <unknown>
+#13 0x5619b3352ae8 <unknown>
+#14 0x5619b3319baf <unknown>
+#15 0x5619b33760a8 <unknown>
+#16 0x5619b3376286 <unknown>
+#17 0x5619b3387ff6 <unknown>
+#18 0x7f73fbab7b7b <unknown>
+
+2025-08-18 19:45:01,802 - scrapers.norsemen_scraper - INFO - Successfully scraped 5 Norsemen characters
+2025-08-18 19:45:01,882 - database.db_manager - INFO - Successfully saved 5 norsemen characters
+2025-08-18 19:45:01,883 - __main__ - INFO - Saved 5 Norsemen characters
+2025-08-18 19:45:01,883 - __main__ - INFO - Scraping Vikings NFL team...
+2025-08-18 19:45:01,884 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings
+2025-08-18 19:45:37,567 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 19:45:37,567 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 19:48:21,209 - scrapers.vikings_nfl_scraper - INFO - Collected stats for 64 players
+2025-08-18 19:48:21,210 - scrapers.vikings_nfl_scraper - INFO - Successfully scraped 94 Vikings NFL players
+2025-08-18 19:48:21,399 - database.db_manager - INFO - Successfully saved 94 NFL players
+2025-08-18 19:48:21,399 - __main__ - INFO - Saved 94 Vikings NFL players
+2025-08-18 19:48:21,400 - __main__ - INFO - Scraping process completed successfully!
+2025-08-18 19:48:21,402 - __main__ - INFO - Scraper service is running. Scheduled to run daily at 2:00 AM
+2025-08-18 19:51:17,346 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 19:51:17,366 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 19:51:19,323 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 19:51:20,343 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 19:51:21,404 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 19:51:21,405 - __main__ - INFO - Starting scraping process...
+2025-08-18 19:51:21,405 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 19:51:21,406 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from: https://vikings.fandom.com/wiki/Characters
+2025-08-18 19:51:34,095 - scrapers.vikings_tv_scraper - ERROR - Error scraping Vikings characters: Message: 
+Stacktrace:
+#0 0x55de81f7701a <unknown>
+#1 0x55de81a16a70 <unknown>
+#2 0x55de81a68907 <unknown>
+#3 0x55de81a68b01 <unknown>
+#4 0x55de81ab6d54 <unknown>
+#5 0x55de81a8e40d <unknown>
+#6 0x55de81ab414f <unknown>
+#7 0x55de81a8e1b3 <unknown>
+#8 0x55de81a5a59b <unknown>
+#9 0x55de81a5b971 <unknown>
+#10 0x55de81f3c1eb <unknown>
+#11 0x55de81f3ff39 <unknown>
+#12 0x55de81f232c9 <unknown>
+#13 0x55de81f40ae8 <unknown>
+#14 0x55de81f07baf <unknown>
+#15 0x55de81f640a8 <unknown>
+#16 0x55de81f64286 <unknown>
+#17 0x55de81f75ff6 <unknown>
+#18 0x7fbceec2eb7b <unknown>
+
+2025-08-18 19:51:34,095 - __main__ - INFO - Scraping Norsemen TV series...
+2025-08-18 19:51:34,096 - scrapers.norsemen_scraper - INFO - Scraping Norsemen from Wikipedia: https://en.wikipedia.org/wiki/Norsemen_(TV_series)
+2025-08-18 19:51:36,509 - scrapers.norsemen_scraper - INFO - Found 5 characters from Wikipedia
+2025-08-18 19:51:36,509 - scrapers.norsemen_scraper - INFO - Scraping Norsemen from IMDB: https://www.imdb.com/title/tt5905354/
+2025-08-18 19:51:50,897 - scrapers.norsemen_scraper - ERROR - Error scraping Norsemen from IMDB: Message: 
+Stacktrace:
+#0 0x55b12096e01a <unknown>
+#1 0x55b12040da70 <unknown>
+#2 0x55b12045f907 <unknown>
+#3 0x55b12045fb01 <unknown>
+#4 0x55b1204add54 <unknown>
+#5 0x55b12048540d <unknown>
+#6 0x55b1204ab14f <unknown>
+#7 0x55b1204851b3 <unknown>
+#8 0x55b12045159b <unknown>
+#9 0x55b120452971 <unknown>
+#10 0x55b1209331eb <unknown>
+#11 0x55b120936f39 <unknown>
+#12 0x55b12091a2c9 <unknown>
+#13 0x55b120937ae8 <unknown>
+#14 0x55b1208febaf <unknown>
+#15 0x55b12095b0a8 <unknown>
+#16 0x55b12095b286 <unknown>
+#17 0x55b12096cff6 <unknown>
+#18 0x7f241fa20b7b <unknown>
+
+2025-08-18 19:51:50,899 - scrapers.norsemen_scraper - INFO - Successfully scraped 5 Norsemen characters
+2025-08-18 19:51:50,964 - database.db_manager - INFO - Successfully saved 5 norsemen characters
+2025-08-18 19:51:50,965 - __main__ - INFO - Saved 5 Norsemen characters
+2025-08-18 19:51:50,965 - __main__ - INFO - Scraping Vikings NFL team...
+2025-08-18 19:51:50,966 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings
+2025-08-18 19:53:12,500 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 19:53:12,528 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 19:53:14,190 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 19:53:15,265 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 19:53:16,398 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 19:53:16,398 - __main__ - INFO - Starting scraping process...
+2025-08-18 19:53:16,399 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 19:53:16,400 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from: https://vikings.fandom.com/wiki/Characters
+2025-08-18 19:53:29,621 - scrapers.vikings_tv_scraper - ERROR - Error scraping Vikings characters: Message: 
+Stacktrace:
+#0 0x55a94660301a <unknown>
+#1 0x55a9460a2a70 <unknown>
+#2 0x55a9460f4907 <unknown>
+#3 0x55a9460f4b01 <unknown>
+#4 0x55a946142d54 <unknown>
+#5 0x55a94611a40d <unknown>
+#6 0x55a94614014f <unknown>
+#7 0x55a94611a1b3 <unknown>
+#8 0x55a9460e659b <unknown>
+#9 0x55a9460e7971 <unknown>
+#10 0x55a9465c81eb <unknown>
+#11 0x55a9465cbf39 <unknown>
+#12 0x55a9465af2c9 <unknown>
+#13 0x55a9465ccae8 <unknown>
+#14 0x55a946593baf <unknown>
+#15 0x55a9465f00a8 <unknown>
+#16 0x55a9465f0286 <unknown>
+#17 0x55a946601ff6 <unknown>
+#18 0x7f86a528bb7b <unknown>
+
+2025-08-18 19:53:29,622 - __main__ - INFO - Scraping Norsemen TV series...
+2025-08-18 19:53:29,623 - scrapers.norsemen_scraper - INFO - Scraping Norsemen from Wikipedia: https://en.wikipedia.org/wiki/Norsemen_(TV_series)
+2025-08-18 19:53:32,201 - scrapers.norsemen_scraper - INFO - Found 5 characters from Wikipedia
+2025-08-18 19:53:32,202 - scrapers.norsemen_scraper - INFO - Scraping Norsemen from IMDB: https://www.imdb.com/title/tt5905354/
+2025-08-18 19:53:46,557 - scrapers.norsemen_scraper - ERROR - Error scraping Norsemen from IMDB: Message: 
+Stacktrace:
+#0 0x56509b2cd01a <unknown>
+#1 0x56509ad6ca70 <unknown>
+#2 0x56509adbe907 <unknown>
+#3 0x56509adbeb01 <unknown>
+#4 0x56509ae0cd54 <unknown>
+#5 0x56509ade440d <unknown>
+#6 0x56509ae0a14f <unknown>
+#7 0x56509ade41b3 <unknown>
+#8 0x56509adb059b <unknown>
+#9 0x56509adb1971 <unknown>
+#10 0x56509b2921eb <unknown>
+#11 0x56509b295f39 <unknown>
+#12 0x56509b2792c9 <unknown>
+#13 0x56509b296ae8 <unknown>
+#14 0x56509b25dbaf <unknown>
+#15 0x56509b2ba0a8 <unknown>
+#16 0x56509b2ba286 <unknown>
+#17 0x56509b2cbff6 <unknown>
+#18 0x7fe466b1fb7b <unknown>
+
+2025-08-18 19:53:46,558 - scrapers.norsemen_scraper - INFO - Successfully scraped 5 Norsemen characters
+2025-08-18 19:53:46,572 - database.db_manager - INFO - Successfully saved 5 norsemen characters
+2025-08-18 19:53:46,573 - __main__ - INFO - Saved 5 Norsemen characters
+2025-08-18 19:53:46,574 - __main__ - INFO - Scraping Vikings NFL team...
+2025-08-18 19:53:46,575 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings
+2025-08-18 19:54:19,006 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 19:54:19,007 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 19:56:50,066 - scrapers.vikings_nfl_scraper - INFO - Collected stats for 64 players
+2025-08-18 19:56:50,067 - scrapers.vikings_nfl_scraper - INFO - Successfully scraped 94 Vikings NFL players
+2025-08-18 19:56:50,226 - database.db_manager - INFO - Successfully saved 94 NFL players
+2025-08-18 19:56:50,227 - __main__ - INFO - Saved 94 Vikings NFL players
+2025-08-18 19:56:50,228 - __main__ - INFO - Scraping process completed successfully!
+2025-08-18 19:56:50,229 - __main__ - INFO - Scraper service is running. Scheduled to run daily at 2:00 AM
+2025-08-18 20:29:07,974 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 20:29:07,997 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 20:29:09,957 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 20:29:10,732 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 20:29:11,521 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 20:29:11,521 - __main__ - INFO - Starting scraping process...
+2025-08-18 20:29:11,522 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 20:29:11,522 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from: https://vikings.fandom.com/wiki/Characters
+2025-08-18 20:29:23,922 - scrapers.vikings_tv_scraper - ERROR - Error scraping Vikings characters: Message: 
+Stacktrace:
+#0 0x5620de28e01a <unknown>
+#1 0x5620ddd2da70 <unknown>
+#2 0x5620ddd7f907 <unknown>
+#3 0x5620ddd7fb01 <unknown>
+#4 0x5620dddcdd54 <unknown>
+#5 0x5620ddda540d <unknown>
+#6 0x5620dddcb14f <unknown>
+#7 0x5620ddda51b3 <unknown>
+#8 0x5620ddd7159b <unknown>
+#9 0x5620ddd72971 <unknown>
+#10 0x5620de2531eb <unknown>
+#11 0x5620de256f39 <unknown>
+#12 0x5620de23a2c9 <unknown>
+#13 0x5620de257ae8 <unknown>
+#14 0x5620de21ebaf <unknown>
+#15 0x5620de27b0a8 <unknown>
+#16 0x5620de27b286 <unknown>
+#17 0x5620de28cff6 <unknown>
+#18 0x7f5650dc6b7b <unknown>
+
+2025-08-18 20:29:23,923 - __main__ - INFO - Scraping Norsemen TV series...
+2025-08-18 20:29:23,923 - scrapers.norsemen_scraper - INFO - Scraping Norsemen from Wikipedia: https://en.wikipedia.org/wiki/Norsemen_(TV_series)
+2025-08-18 20:29:25,338 - scrapers.norsemen_scraper - INFO - Found 5 characters from Wikipedia
+2025-08-18 20:29:25,338 - scrapers.norsemen_scraper - INFO - Scraping Norsemen from IMDB: https://www.imdb.com/title/tt5905354/
+2025-08-18 20:29:39,626 - scrapers.norsemen_scraper - ERROR - Error scraping Norsemen from IMDB: Message: 
+Stacktrace:
+#0 0x5600748c501a <unknown>
+#1 0x560074364a70 <unknown>
+#2 0x5600743b6907 <unknown>
+#3 0x5600743b6b01 <unknown>
+#4 0x560074404d54 <unknown>
+#5 0x5600743dc40d <unknown>
+#6 0x56007440214f <unknown>
+#7 0x5600743dc1b3 <unknown>
+#8 0x5600743a859b <unknown>
+#9 0x5600743a9971 <unknown>
+#10 0x56007488a1eb <unknown>
+#11 0x56007488df39 <unknown>
+#12 0x5600748712c9 <unknown>
+#13 0x56007488eae8 <unknown>
+#14 0x560074855baf <unknown>
+#15 0x5600748b20a8 <unknown>
+#16 0x5600748b2286 <unknown>
+#17 0x5600748c3ff6 <unknown>
+#18 0x7f6789c46b7b <unknown>
+
+2025-08-18 20:29:39,627 - scrapers.norsemen_scraper - INFO - Successfully scraped 5 Norsemen characters
+2025-08-18 20:29:39,681 - database.db_manager - INFO - Successfully saved 5 norsemen characters
+2025-08-18 20:29:39,682 - __main__ - INFO - Saved 5 Norsemen characters
+2025-08-18 20:29:39,682 - __main__ - INFO - Scraping Vikings NFL team...
+2025-08-18 20:29:39,683 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings
+2025-08-18 20:29:55,746 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 20:29:55,746 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 20:31:09,514 - scrapers.vikings_nfl_scraper - INFO - Collected stats for 64 players
+2025-08-18 20:31:09,514 - scrapers.vikings_nfl_scraper - INFO - Successfully scraped 94 Vikings NFL players
+2025-08-18 20:31:09,556 - database.db_manager - INFO - Successfully saved 94 NFL players
+2025-08-18 20:31:09,556 - __main__ - INFO - Saved 94 Vikings NFL players
+2025-08-18 20:31:09,556 - __main__ - INFO - Scraping process completed successfully!
+2025-08-18 20:31:09,557 - __main__ - INFO - Scraper service is running. Scheduled to run daily at 2:00 AM
+2025-08-18 20:52:35,704 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 20:52:35,713 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 20:52:36,680 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 20:52:36,691 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 20:52:37,481 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 20:52:38,261 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 20:52:38,262 - __main__ - INFO - Starting scraping process...
+2025-08-18 20:52:38,262 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 20:52:38,262 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from: https://vikings.fandom.com/wiki/Characters
+2025-08-18 20:52:48,738 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 20:52:48,745 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 20:52:49,461 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 20:52:49,468 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 20:52:50,231 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 20:52:51,022 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 20:52:51,022 - __main__ - INFO - Starting scraping process...
+2025-08-18 20:52:51,023 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 20:52:51,023 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from: https://vikings.fandom.com/wiki/Characters
+2025-08-18 20:53:03,383 - scrapers.vikings_tv_scraper - ERROR - Error scraping Vikings characters: Message: 
+Stacktrace:
+#0 0x55d64ef9901a <unknown>
+#1 0x55d64ea38a70 <unknown>
+#2 0x55d64ea8a907 <unknown>
+#3 0x55d64ea8ab01 <unknown>
+#4 0x55d64ead8d54 <unknown>
+#5 0x55d64eab040d <unknown>
+#6 0x55d64ead614f <unknown>
+#7 0x55d64eab01b3 <unknown>
+#8 0x55d64ea7c59b <unknown>
+#9 0x55d64ea7d971 <unknown>
+#10 0x55d64ef5e1eb <unknown>
+#11 0x55d64ef61f39 <unknown>
+#12 0x55d64ef452c9 <unknown>
+#13 0x55d64ef62ae8 <unknown>
+#14 0x55d64ef29baf <unknown>
+#15 0x55d64ef860a8 <unknown>
+#16 0x55d64ef86286 <unknown>
+#17 0x55d64ef97ff6 <unknown>
+#18 0x7f82a9f3fb7b <unknown>
+
+2025-08-18 20:53:03,383 - __main__ - INFO - Scraping Norsemen TV series...
+2025-08-18 20:53:03,384 - scrapers.norsemen_scraper - INFO - Scraping Norsemen Cast and characters from Wikipedia: https://en.wikipedia.org/wiki/Norsemen_(TV_series)
+2025-08-18 20:53:04,378 - scrapers.norsemen_scraper - INFO - Found 5 characters from Wikipedia Cast and characters section
+2025-08-18 20:53:04,423 - database.db_manager - INFO - Successfully saved 5 norsemen_wikipedia characters
+2025-08-18 20:53:04,423 - scrapers.norsemen_scraper - INFO - Successfully saved 5 Norsemen characters to database
+2025-08-18 20:53:04,424 - scrapers.norsemen_scraper - INFO - Successfully scraped 5 Norsemen characters
+2025-08-18 20:53:04,424 - __main__ - INFO - Scraping Vikings NFL team...
+2025-08-18 20:53:04,424 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings
+2025-08-18 20:53:20,740 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 20:53:20,740 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 20:54:42,770 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 20:54:42,786 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 20:54:44,189 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 20:54:44,200 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 20:54:44,977 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 20:54:45,801 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 20:54:45,801 - __main__ - INFO - Starting scraping process...
+2025-08-18 20:54:45,802 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 20:54:45,802 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from: https://vikings.fandom.com/wiki/Characters
+2025-08-18 20:54:57,791 - scrapers.vikings_tv_scraper - ERROR - Error scraping Vikings characters: Message: 
+Stacktrace:
+#0 0x557bc655401a <unknown>
+#1 0x557bc5ff3a70 <unknown>
+#2 0x557bc6045907 <unknown>
+#3 0x557bc6045b01 <unknown>
+#4 0x557bc6093d54 <unknown>
+#5 0x557bc606b40d <unknown>
+#6 0x557bc609114f <unknown>
+#7 0x557bc606b1b3 <unknown>
+#8 0x557bc603759b <unknown>
+#9 0x557bc6038971 <unknown>
+#10 0x557bc65191eb <unknown>
+#11 0x557bc651cf39 <unknown>
+#12 0x557bc65002c9 <unknown>
+#13 0x557bc651dae8 <unknown>
+#14 0x557bc64e4baf <unknown>
+#15 0x557bc65410a8 <unknown>
+#16 0x557bc6541286 <unknown>
+#17 0x557bc6552ff6 <unknown>
+#18 0x7f9555b8eb7b <unknown>
+
+2025-08-18 20:54:57,791 - __main__ - INFO - Scraping Norsemen TV series...
+2025-08-18 20:54:57,791 - scrapers.norsemen_scraper - INFO - Scraping Norsemen Cast and characters from Wikipedia: https://en.wikipedia.org/wiki/Norsemen_(TV_series)
+2025-08-18 20:54:59,086 - scrapers.norsemen_scraper - INFO - Found 5 characters from Wikipedia Cast and characters section
+2025-08-18 20:54:59,160 - database.db_manager - INFO - Successfully saved 5 norsemen_wikipedia characters
+2025-08-18 20:54:59,161 - scrapers.norsemen_scraper - INFO - Successfully saved 5 Norsemen characters to database
+2025-08-18 20:54:59,161 - scrapers.norsemen_scraper - INFO - Successfully scraped 5 Norsemen characters
+2025-08-18 20:54:59,162 - __main__ - INFO - Scraping Vikings NFL team...
+2025-08-18 20:54:59,162 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings
+2025-08-18 20:55:13,023 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 20:55:13,023 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 20:56:17,060 - scrapers.vikings_nfl_scraper - INFO - Collected stats for 64 players
+2025-08-18 20:56:17,061 - scrapers.vikings_nfl_scraper - INFO - Successfully scraped 94 Vikings NFL players
+2025-08-18 20:56:17,127 - database.db_manager - INFO - Successfully saved 94 NFL players
+2025-08-18 20:56:17,128 - __main__ - INFO - Saved 94 Vikings NFL players
+2025-08-18 20:56:17,128 - __main__ - INFO - Scraping process completed successfully!
+2025-08-18 20:56:17,129 - __main__ - INFO - Scraper service is running. Scheduled to run daily at 2:00 AM
+2025-08-18 21:01:00,140 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 21:01:00,151 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 21:01:00,158 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 21:01:01,788 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 21:01:01,796 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 21:01:02,561 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 21:01:03,325 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 21:01:03,326 - __main__ - INFO - Starting scraping process...
+2025-08-18 21:01:03,326 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 21:01:03,326 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from category page: https://vikings.fandom.com/wiki/Category:Characters
+2025-08-18 21:01:19,914 - scrapers.vikings_tv_scraper - ERROR - Error extracting character links from category: Message: 
+Stacktrace:
+#0 0x55c1b356801a <unknown>
+#1 0x55c1b3007a70 <unknown>
+#2 0x55c1b3059907 <unknown>
+#3 0x55c1b3059b01 <unknown>
+#4 0x55c1b30a7d54 <unknown>
+#5 0x55c1b307f40d <unknown>
+#6 0x55c1b30a514f <unknown>
+#7 0x55c1b307f1b3 <unknown>
+#8 0x55c1b304b59b <unknown>
+#9 0x55c1b304c971 <unknown>
+#10 0x55c1b352d1eb <unknown>
+#11 0x55c1b3530f39 <unknown>
+#12 0x55c1b35142c9 <unknown>
+#13 0x55c1b3531ae8 <unknown>
+#14 0x55c1b34f8baf <unknown>
+#15 0x55c1b35550a8 <unknown>
+#16 0x55c1b3555286 <unknown>
+#17 0x55c1b3566ff6 <unknown>
+#18 0x7f5bccc1bb7b <unknown>
+
+2025-08-18 21:01:19,914 - scrapers.vikings_tv_scraper - WARNING - No character links found on category page
+2025-08-18 21:01:19,914 - __main__ - INFO - Scraping Norsemen TV series...
+2025-08-18 21:01:19,915 - scrapers.norsemen_scraper - INFO - Scraping Norsemen Cast and characters from Wikipedia: https://en.wikipedia.org/wiki/Norsemen_(TV_series)
+2025-08-18 21:01:20,995 - scrapers.norsemen_scraper - INFO - Found 5 characters from Wikipedia Cast and characters section
+2025-08-18 21:01:21,029 - database.db_manager - INFO - Successfully saved 5 norsemen_wikipedia characters
+2025-08-18 21:01:21,029 - scrapers.norsemen_scraper - INFO - Successfully saved 5 Norsemen characters to database
+2025-08-18 21:01:21,029 - scrapers.norsemen_scraper - INFO - Successfully scraped 5 Norsemen characters
+2025-08-18 21:01:21,030 - __main__ - INFO - Scraping Vikings NFL team...
+2025-08-18 21:01:21,030 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings
+2025-08-18 21:01:35,639 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 21:01:35,639 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 21:02:42,690 - scrapers.vikings_nfl_scraper - INFO - Collected stats for 64 players
+2025-08-18 21:02:42,690 - scrapers.vikings_nfl_scraper - INFO - Successfully scraped 94 Vikings NFL players
+2025-08-18 21:02:42,754 - database.db_manager - INFO - Successfully saved 94 NFL players
+2025-08-18 21:02:42,754 - __main__ - INFO - Saved 94 Vikings NFL players
+2025-08-18 21:02:42,755 - __main__ - INFO - Scraping process completed successfully!
+2025-08-18 21:02:42,756 - __main__ - INFO - Scraper service is running. Scheduled to run daily at 2:00 AM
+2025-08-18 21:05:58,310 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 21:05:58,328 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 21:05:58,339 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 21:06:00,035 - scrapers.vikings_tv_scraper - INFO - Chrome driver initialized successfully
+2025-08-18 21:06:00,045 - database.db_manager - INFO - Database connection pool initialized
+2025-08-18 21:06:00,895 - scrapers.norsemen_scraper - INFO - Chrome driver initialized successfully for Norsemen scraper
+2025-08-18 21:06:01,659 - scrapers.vikings_nfl_scraper - INFO - Chrome driver initialized successfully for Vikings NFL scraper
+2025-08-18 21:06:01,659 - __main__ - INFO - Starting scraping process...
+2025-08-18 21:06:01,659 - __main__ - INFO - Scraping Vikings TV series...
+2025-08-18 21:06:01,660 - scrapers.vikings_tv_scraper - INFO - Scraping Vikings characters from History.com: https://www.history.com/shows/vikings/cast
+2025-08-18 21:06:07,508 - scrapers.vikings_tv_scraper - INFO - Extracted 19 characters from History.com cast page
+2025-08-18 21:06:07,508 - scrapers.vikings_tv_scraper - INFO - Found 19 characters from History.com cast page
+2025-08-18 21:06:07,520 - database.db_manager - INFO - Successfully saved 19 vikings_history characters
+2025-08-18 21:06:07,520 - scrapers.vikings_tv_scraper - INFO - Successfully saved 19 Vikings characters to database
+2025-08-18 21:06:07,521 - scrapers.vikings_tv_scraper - INFO - Successfully scraped 19 Vikings characters
+2025-08-18 21:06:07,521 - __main__ - INFO - Scraping Norsemen TV series...
+2025-08-18 21:06:07,521 - scrapers.norsemen_scraper - INFO - Scraping Norsemen Cast and characters from Wikipedia: https://en.wikipedia.org/wiki/Norsemen_(TV_series)
+2025-08-18 21:06:08,892 - scrapers.norsemen_scraper - INFO - Found 5 characters from Wikipedia Cast and characters section
+2025-08-18 21:06:08,899 - database.db_manager - INFO - Successfully saved 5 norsemen_wikipedia characters
+2025-08-18 21:06:08,899 - scrapers.norsemen_scraper - INFO - Successfully saved 5 Norsemen characters to database
+2025-08-18 21:06:08,900 - scrapers.norsemen_scraper - INFO - Successfully scraped 5 Norsemen characters
+2025-08-18 21:06:08,900 - __main__ - INFO - Scraping Vikings NFL team...
+2025-08-18 21:06:08,900 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings
+2025-08-18 21:06:24,909 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 21:06:24,909 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 21:07:29,092 - scrapers.vikings_nfl_scraper - INFO - Collected stats for 64 players
+2025-08-18 21:07:29,092 - scrapers.vikings_nfl_scraper - INFO - Successfully scraped 94 Vikings NFL players
+2025-08-18 21:07:29,160 - database.db_manager - INFO - Successfully saved 94 NFL players
+2025-08-18 21:07:29,161 - __main__ - INFO - Saved 94 Vikings NFL players
+2025-08-18 21:07:29,161 - __main__ - INFO - Scraping process completed successfully!
+2025-08-18 21:07:29,162 - __main__ - INFO - Scraper service is running. Scheduled to run daily at 2:00 AM
+2025-08-18 21:16:27,498 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 21:16:27,499 - __main__ - INFO - Creating scraper manager for environment: production
+2025-08-18 21:16:27,499 - __main__ - INFO - Initialized 3 scrapers
+2025-08-18 21:16:27,500 - __main__ - INFO - Scraper status: {'total_scrapers': 3, 'scrapers': [{'name': 'VikingsTVScraper', 'source': 'vikings_history', 'config_loaded': True}, {'name': 'NorsemenScraper', 'source': 'norsemen_wikipedia', 'config_loaded': True}, {'name': 'VikingsNFLScraper', 'source': 'vikings_nfl', 'config_loaded': True}]}
+2025-08-18 21:16:27,500 - __main__ - INFO - Starting comprehensive scraping process...
+2025-08-18 21:16:27,501 - __main__ - INFO - Starting VikingsTVScraper...
+2025-08-18 21:16:27,501 - core.base_scraper - INFO - Starting scrape attempt 1 for VikingsTVScraper
+2025-08-18 21:16:29,160 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:16:29,161 - core.webdriver_manager - INFO - Loading URL: https://www.history.com/shows/vikings/cast (attempt 1)
+2025-08-18 21:16:36,004 - scrapers.vikings_tv_scraper - INFO - Processed 19 -> 19 characters
+2025-08-18 21:16:36,025 - database.db_manager - INFO - Database connection pool initialized successfully
+2025-08-18 21:16:36,052 - database.db_manager - INFO - Characters saved: 0 new, 19 updated from vikings_history
+2025-08-18 21:16:36,053 - core.base_scraper - INFO - Successfully saved 19 characters to database
+2025-08-18 21:16:36,055 - core.base_scraper - INFO - Successfully scraped 19 items on attempt 1
+2025-08-18 21:16:36,056 - __main__ - INFO - VikingsTVScraper completed successfully: 19 items
+2025-08-18 21:16:36,056 - database.db_manager - INFO - Database connection pool closed
+2025-08-18 21:16:36,058 - core.base_scraper - INFO - Database connections closed for VikingsTVScraper
+2025-08-18 21:16:36,059 - __main__ - INFO - Starting NorsemenScraper...
+2025-08-18 21:16:36,059 - core.base_scraper - INFO - Starting scrape attempt 1 for NorsemenScraper
+2025-08-18 21:16:36,877 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:16:36,878 - core.webdriver_manager - INFO - Loading URL: https://en.wikipedia.org/wiki/Norsemen_(TV_series) (attempt 1)
+2025-08-18 21:16:47,641 - scrapers.norsemen_scraper - WARNING - Could not find Cast section heading
+2025-08-18 21:17:18,144 - scrapers.norsemen_scraper - INFO - Processed 0 -> 0 characters
+2025-08-18 21:17:18,145 - core.base_scraper - WARNING - No results found on attempt 1
+2025-08-18 21:17:18,145 - core.base_scraper - INFO - Starting scrape attempt 2 for NorsemenScraper
+2025-08-18 21:17:18,873 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:17:18,873 - core.webdriver_manager - INFO - Loading URL: https://en.wikipedia.org/wiki/Norsemen_(TV_series) (attempt 1)
+2025-08-18 21:17:29,570 - scrapers.norsemen_scraper - WARNING - Could not find Cast section heading
+2025-08-18 21:17:59,975 - scrapers.norsemen_scraper - INFO - Processed 0 -> 0 characters
+2025-08-18 21:17:59,976 - core.base_scraper - WARNING - No results found on attempt 2
+2025-08-18 21:17:59,976 - core.base_scraper - INFO - Starting scrape attempt 3 for NorsemenScraper
+2025-08-18 21:18:00,709 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:18:00,709 - core.webdriver_manager - INFO - Loading URL: https://en.wikipedia.org/wiki/Norsemen_(TV_series) (attempt 1)
+2025-08-18 21:18:11,480 - scrapers.norsemen_scraper - WARNING - Could not find Cast section heading
+2025-08-18 21:18:41,917 - scrapers.norsemen_scraper - INFO - Processed 0 -> 0 characters
+2025-08-18 21:18:41,917 - core.base_scraper - WARNING - No results found on attempt 3
+2025-08-18 21:18:41,918 - __main__ - WARNING - NorsemenScraper completed with no results
+2025-08-18 21:18:41,918 - __main__ - INFO - Starting VikingsNFLScraper...
+2025-08-18 21:18:41,918 - core.base_scraper - INFO - Starting scrape attempt 1 for VikingsNFLScraper
+2025-08-18 21:18:42,631 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:18:42,631 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from ESPN
+2025-08-18 21:18:42,631 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings (attempt 1)
+2025-08-18 21:19:59,773 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 21:19:59,774 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 21:19:59,774 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2 (attempt 1)
+2025-08-18 21:21:33,540 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2/category/passing (attempt 1)
+2025-08-18 21:23:07,532 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2/category/rushing (attempt 1)
+2025-08-18 21:24:40,507 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2/category/receiving (attempt 1)
+2025-08-18 21:26:17,277 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2/category/defense (attempt 1)
+2025-08-18 21:27:51,998 - scrapers.vikings_nfl_scraper - INFO - Collected stats for 19 players
+2025-08-18 21:27:52,150 - scrapers.vikings_nfl_scraper - INFO - Processed 94 -> 94 players
+2025-08-18 21:27:52,150 - database.db_manager - ERROR - Error saving players: Database pool not initialized
+2025-08-18 21:27:52,151 - core.base_scraper - INFO - Successfully saved 94 players to database
+2025-08-18 21:27:52,152 - core.base_scraper - INFO - Successfully scraped 94 items on attempt 1
+2025-08-18 21:27:52,153 - __main__ - INFO - VikingsNFLScraper completed successfully: 94 items
+2025-08-18 21:27:52,153 - core.base_scraper - INFO - Database connections closed for VikingsNFLScraper
+2025-08-18 21:27:52,154 - __main__ - INFO - Scraping process completed!
+2025-08-18 21:27:52,154 - __main__ - INFO - Successful scrapers: 2/3
+2025-08-18 21:27:52,154 - __main__ - INFO - Total items scraped: 113
+2025-08-18 21:27:52,155 - __main__ - WARNING - 1 scrapers failed
+2025-08-18 21:27:52,157 - __main__ - INFO - Scraper service is running. Scheduled to run daily at 2:00 AM
+2025-08-18 21:27:52,158 - __main__ - INFO - Press Ctrl+C to stop the service
+2025-08-18 21:36:47,984 - __main__ - INFO - Starting Valhalla Scraper Service
+2025-08-18 21:36:47,984 - __main__ - INFO - Creating scraper manager for environment: production
+2025-08-18 21:36:47,985 - __main__ - INFO - Initialized 3 scrapers
+2025-08-18 21:36:47,985 - __main__ - INFO - Scraper status: {'total_scrapers': 3, 'scrapers': [{'name': 'VikingsTVScraper', 'source': 'vikings_history', 'config_loaded': True}, {'name': 'NorsemenScraper', 'source': 'norsemen_wikipedia', 'config_loaded': True}, {'name': 'VikingsNFLScraper', 'source': 'vikings_nfl', 'config_loaded': True}]}
+2025-08-18 21:36:47,985 - __main__ - INFO - Starting comprehensive scraping process...
+2025-08-18 21:36:47,986 - __main__ - INFO - Starting VikingsTVScraper...
+2025-08-18 21:36:47,986 - core.base_scraper - INFO - Starting scrape attempt 1 for VikingsTVScraper
+2025-08-18 21:36:49,597 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:36:49,597 - core.webdriver_manager - INFO - Loading URL: https://www.history.com/shows/vikings/cast (attempt 1)
+2025-08-18 21:36:55,707 - scrapers.vikings_tv_scraper - INFO - Processed 19 -> 19 characters
+2025-08-18 21:36:55,714 - database.db_manager - INFO - Database connection pool initialized successfully
+2025-08-18 21:36:55,728 - database.db_manager - INFO - Characters saved: 0 new, 19 updated from vikings_history
+2025-08-18 21:36:55,728 - core.base_scraper - INFO - Successfully saved 19 characters to database
+2025-08-18 21:36:55,729 - core.base_scraper - INFO - Successfully scraped 19 items on attempt 1
+2025-08-18 21:36:55,729 - __main__ - INFO - VikingsTVScraper completed successfully: 19 items
+2025-08-18 21:36:55,730 - database.db_manager - INFO - Database connection pool closed
+2025-08-18 21:36:55,730 - core.base_scraper - INFO - Database connections closed for VikingsTVScraper
+2025-08-18 21:36:55,730 - __main__ - INFO - Starting NorsemenScraper...
+2025-08-18 21:36:55,731 - core.base_scraper - INFO - Starting scrape attempt 1 for NorsemenScraper
+2025-08-18 21:36:56,466 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:36:56,466 - core.webdriver_manager - INFO - Loading URL: https://en.wikipedia.org/wiki/Norsemen_(TV_series) (attempt 1)
+2025-08-18 21:37:07,187 - scrapers.norsemen_scraper - WARNING - Could not find Cast section heading
+2025-08-18 21:37:37,712 - scrapers.norsemen_scraper - INFO - Processed 0 -> 0 characters
+2025-08-18 21:37:37,713 - core.base_scraper - WARNING - No results found on attempt 1
+2025-08-18 21:37:37,713 - core.base_scraper - INFO - Starting scrape attempt 2 for NorsemenScraper
+2025-08-18 21:37:38,537 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:37:38,537 - core.webdriver_manager - INFO - Loading URL: https://en.wikipedia.org/wiki/Norsemen_(TV_series) (attempt 1)
+2025-08-18 21:37:49,324 - scrapers.norsemen_scraper - WARNING - Could not find Cast section heading
+2025-08-18 21:38:19,969 - scrapers.norsemen_scraper - INFO - Processed 0 -> 0 characters
+2025-08-18 21:38:19,970 - core.base_scraper - WARNING - No results found on attempt 2
+2025-08-18 21:38:19,971 - core.base_scraper - INFO - Starting scrape attempt 3 for NorsemenScraper
+2025-08-18 21:38:20,830 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:38:20,830 - core.webdriver_manager - INFO - Loading URL: https://en.wikipedia.org/wiki/Norsemen_(TV_series) (attempt 1)
+2025-08-18 21:38:31,602 - scrapers.norsemen_scraper - WARNING - Could not find Cast section heading
+2025-08-18 21:39:02,232 - scrapers.norsemen_scraper - INFO - Processed 0 -> 0 characters
+2025-08-18 21:39:02,233 - core.base_scraper - WARNING - No results found on attempt 3
+2025-08-18 21:39:02,233 - __main__ - WARNING - NorsemenScraper completed with no results
+2025-08-18 21:39:02,233 - __main__ - INFO - Starting VikingsNFLScraper...
+2025-08-18 21:39:02,234 - core.base_scraper - INFO - Starting scrape attempt 1 for VikingsNFLScraper
+2025-08-18 21:39:03,053 - core.webdriver_manager - INFO - WebDriver created successfully
+2025-08-18 21:39:03,053 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings roster from ESPN
+2025-08-18 21:39:03,054 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/roster/_/name/min/minnesota-vikings (attempt 1)
+2025-08-18 21:40:44,164 - scrapers.vikings_nfl_scraper - INFO - Found 94 players in roster
+2025-08-18 21:40:44,164 - scrapers.vikings_nfl_scraper - INFO - Scraping Vikings team stats
+2025-08-18 21:40:44,165 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2 (attempt 1)
+2025-08-18 21:42:24,986 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2/category/passing (attempt 1)
+2025-08-18 21:43:59,360 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2/category/rushing (attempt 1)
+2025-08-18 21:45:34,257 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2/category/receiving (attempt 1)
+2025-08-18 21:47:07,502 - core.webdriver_manager - INFO - Loading URL: https://www.espn.com/nfl/team/stats/_/name/min/minnesota-vikings/season/2021/seasontype/2/category/defense (attempt 1)
+2025-08-18 21:48:41,076 - scrapers.vikings_nfl_scraper - INFO - Collected stats for 19 players
+2025-08-18 21:48:41,231 - scrapers.vikings_nfl_scraper - INFO - Processed 94 -> 94 players
+2025-08-18 21:48:41,231 - database.db_manager - ERROR - Error saving players: Database pool not initialized
+2025-08-18 21:48:41,232 - core.base_scraper - INFO - Successfully saved 94 players to database
+2025-08-18 21:48:41,233 - core.base_scraper - INFO - Successfully scraped 94 items on attempt 1
+2025-08-18 21:48:41,233 - __main__ - INFO - VikingsNFLScraper completed successfully: 94 items
+2025-08-18 21:48:41,233 - core.base_scraper - INFO - Database connections closed for VikingsNFLScraper
+2025-08-18 21:48:41,233 - __main__ - INFO - Scraping process completed!
+2025-08-18 21:48:41,234 - __main__ - INFO - Successful scrapers: 2/3
+2025-08-18 21:48:41,234 - __main__ - INFO - Total items scraped: 113
+2025-08-18 21:48:41,234 - __main__ - WARNING - 1 scrapers failed
+2025-08-18 21:48:41,235 - __main__ - INFO - Scraper service is running. Scheduled to run daily at 2:00 AM
+2025-08-18 21:48:41,235 - __main__ - INFO - Press Ctrl+C to stop the service
