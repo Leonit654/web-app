@@ -1,0 +1,108 @@
+# Railway Config-as-Code for Valhalla Vikings Web App
+# This file defines the entire infrastructure and deployment configuration
+
+version: "2"
+
+services:
+  # PostgreSQL Database Service
+  database:
+    image: postgres:15
+    variables:
+      POSTGRES_DB: valhalla_db
+      POSTGRES_USER: valhalla_user
+      POSTGRES_PASSWORD: 
+        $ref: POSTGRES_PASSWORD
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  # Backend API Service (FastAPI)
+  backend:
+    source:
+      type: repo
+      rootDirectory: backend
+    build:
+      builder: dockerfile
+      dockerfilePath: Dockerfile
+    deploy:
+      numReplicas: 1
+      sleepApplication: false
+      restartPolicyType: ON_FAILURE
+      healthcheckPath: /health
+      healthcheckTimeout: 100
+      port: 8000
+    variables:
+      DATABASE_URL: 
+        $ref: database.DATABASE_URL
+      RAILWAY_ENVIRONMENT: production
+      PORT: "8000"
+      FRONTEND_URL: 
+        $ref: frontend.url
+    depends_on:
+      - database
+
+  # Frontend Web Service (React)
+  frontend:
+    source:
+      type: repo
+      rootDirectory: frontend
+    build:
+      builder: dockerfile
+      dockerfilePath: Dockerfile
+    deploy:
+      numReplicas: 1
+      sleepApplication: false
+      restartPolicyType: ON_FAILURE
+      healthcheckPath: /
+      healthcheckTimeout: 100
+      port: 80
+    variables:
+      REACT_APP_API_URL: 
+        $ref: backend.url
+      NODE_ENV: production
+    depends_on:
+      - backend
+
+  # Web Scraper Service (Python + Selenium)
+  scraper:
+    source:
+      type: repo
+      rootDirectory: scraper
+    build:
+      builder: dockerfile
+      dockerfilePath: Dockerfile
+    deploy:
+      type: worker
+      numReplicas: 1
+      sleepApplication: false
+      restartPolicyType: ON_FAILURE
+    variables:
+      DATABASE_URL: 
+        $ref: database.DATABASE_URL
+      SCRAPER_ENABLED: "true"
+      SCRAPER_INTERVAL: "3600"
+      RAILWAY_ENVIRONMENT: production
+    depends_on:
+      - database
+
+# Environment-specific configurations
+environments:
+  production:
+    variables:
+      RAILWAY_ENVIRONMENT: production
+  
+  development:
+    services:
+      backend:
+        variables:
+          RAILWAY_ENVIRONMENT: development
+      frontend:
+        variables:
+          NODE_ENV: development
+      scraper:
+        variables:
+          SCRAPER_ENABLED: "false"
+
+# Volume definitions
+volumes:
+  postgres_data:

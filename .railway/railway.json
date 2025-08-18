@@ -1,0 +1,83 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "services": [
+    {
+      "name": "database",
+      "type": "postgresql"
+    },
+    {
+      "name": "backend",
+      "type": "web",
+      "rootDirectory": "backend",
+      "build": {
+        "builder": "dockerfile",
+        "dockerfilePath": "Dockerfile"
+      },
+      "deploy": {
+        "numReplicas": 1,
+        "sleepApplication": false,
+        "restartPolicyType": "ON_FAILURE",
+        "healthcheckPath": "/health",
+        "healthcheckTimeout": 100
+      },
+      "variables": {
+        "DATABASE_URL": "${{database.DATABASE_URL}}",
+        "RAILWAY_ENVIRONMENT": "production",
+        "PORT": "8000",
+        "FRONTEND_URL": "${{frontend.RAILWAY_PUBLIC_DOMAIN}}"
+      }
+    },
+    {
+      "name": "frontend", 
+      "type": "web",
+      "rootDirectory": "frontend",
+      "build": {
+        "builder": "dockerfile",
+        "dockerfilePath": "Dockerfile"
+      },
+      "deploy": {
+        "numReplicas": 1,
+        "sleepApplication": false,
+        "restartPolicyType": "ON_FAILURE",
+        "healthcheckPath": "/",
+        "healthcheckTimeout": 100
+      },
+      "variables": {
+        "REACT_APP_API_URL": "${{backend.RAILWAY_PUBLIC_DOMAIN}}",
+        "NODE_ENV": "production"
+      }
+    },
+    {
+      "name": "scraper",
+      "type": "worker", 
+      "rootDirectory": "scraper",
+      "build": {
+        "builder": "dockerfile",
+        "dockerfilePath": "Dockerfile"
+      },
+      "deploy": {
+        "numReplicas": 1,
+        "sleepApplication": false,
+        "restartPolicyType": "ON_FAILURE"
+      },
+      "variables": {
+        "DATABASE_URL": "${{database.DATABASE_URL}}",
+        "SCRAPER_ENABLED": "true",
+        "SCRAPER_INTERVAL": "3600",
+        "RAILWAY_ENVIRONMENT": "production"
+      }
+    }
+  ],
+  "environments": {
+    "production": {
+      "variables": {
+        "RAILWAY_ENVIRONMENT": "production"
+      }
+    },
+    "development": {
+      "variables": {
+        "RAILWAY_ENVIRONMENT": "development"
+      }
+    }
+  }
+}

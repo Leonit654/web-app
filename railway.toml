@@ -1,0 +1,98 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+numReplicas = 1
+sleepApplication = false
+restartPolicyType = "ON_FAILURE"
+healthcheckPath = "/"
+healthcheckTimeout = 100
+cronSchedule = ""
+
+# Environment-specific settings
+[environments.production]
+
+  [environments.production.services.database]
+  source = "postgresql"
+  
+  [environments.production.services.backend]
+  source = "repo"
+  rootDirectory = "/backend"
+  
+    [environments.production.services.backend.build]
+    builder = "DOCKERFILE"
+    dockerfilePath = "Dockerfile"
+    
+    [environments.production.services.backend.deploy]
+    numReplicas = 1
+    sleepApplication = false
+    restartPolicyType = "ON_FAILURE"
+    healthcheckPath = "/health"
+    healthcheckTimeout = 100
+    
+    [environments.production.services.backend.variables]
+    DATABASE_URL = "${{database.DATABASE_URL}}"
+    RAILWAY_ENVIRONMENT = "production"
+    PORT = "8000"
+    FRONTEND_URL = "${{frontend.RAILWAY_PUBLIC_DOMAIN}}"
+
+  [environments.production.services.frontend]
+  source = "repo"
+  rootDirectory = "/frontend"
+  
+    [environments.production.services.frontend.build]
+    builder = "DOCKERFILE"
+    dockerfilePath = "Dockerfile"
+    
+    [environments.production.services.frontend.deploy]
+    numReplicas = 1
+    sleepApplication = false
+    restartPolicyType = "ON_FAILURE"
+    healthcheckPath = "/"
+    healthcheckTimeout = 100
+    
+    [environments.production.services.frontend.variables]
+    REACT_APP_API_URL = "${{backend.RAILWAY_PUBLIC_DOMAIN}}"
+    NODE_ENV = "production"
+
+  [environments.production.services.scraper]
+  source = "repo"
+  rootDirectory = "/scraper"
+  
+    [environments.production.services.scraper.build]
+    builder = "DOCKERFILE"
+    dockerfilePath = "Dockerfile"
+    
+    [environments.production.services.scraper.deploy]
+    numReplicas = 1
+    sleepApplication = false
+    restartPolicyType = "ON_FAILURE"
+    
+    [environments.production.services.scraper.variables]
+    DATABASE_URL = "${{database.DATABASE_URL}}"
+    SCRAPER_ENABLED = "true"
+    SCRAPER_INTERVAL = "3600"
+    RAILWAY_ENVIRONMENT = "production"
+
+[environments.development]
+
+  [environments.development.services.database]
+  source = "postgresql"
+  
+  [environments.development.services.backend]
+  source = "repo"
+  rootDirectory = "/backend"
+  
+    [environments.development.services.backend.variables]
+    DATABASE_URL = "${{database.DATABASE_URL}}"
+    RAILWAY_ENVIRONMENT = "development"
+    PORT = "8000"
+
+  [environments.development.services.frontend]
+  source = "repo" 
+  rootDirectory = "/frontend"
+  
+    [environments.development.services.frontend.variables]
+    REACT_APP_API_URL = "${{backend.RAILWAY_PUBLIC_DOMAIN}}"
+    NODE_ENV = "development"
